@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Movie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        form {
+            width: 50%;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Update Movie</h2>
+
+    <form method="POST" action="{% url 'update_mov' movies.id %}">
+        {% csrf_token %}
+        <label for="name">Movie Name:</label>
+        <input type="text"  value="{{movies.name}}" name="name" required>
+
+        <label for="genre">Genre:</label>
+        <input type="text" value="{{movies.genre}}" name="genre" required>
+
+        <label for="rating">Rating (e.g., 8.5):</label>
+        <input type="number" step="0.1" max="10" min="0" value="{{movies.rating}}"  name="rating" required>
+
+        <label for="language">Language:</label>
+        <input type="text" value="{{movies.language}}" name="language" required>
+
+        <label for="re_date">Release Date:</label>
+        <input type="date" value="{{ movies.date|date:'Y-m-d' }}" name="re_date" required>
+
+
+        <button type="submit">Add Movie</button>
+    </form>
+
+</body>
+</html>

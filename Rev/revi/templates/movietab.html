@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies List</title>
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 30px auto;
+        }
+        th, td {
+            padding: 10px 15px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Movies Table</h1>
+    
+    <div style="width: 80%; margin: 0 auto; text-align: right; margin-bottom: 10px;">
+        <a href="{% url 'create_mov' %}">
+            <button style="
+                background-color: #28a745;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            ">+ Add Movie</button>
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Genre</th>
+                <th>Rating</th>
+                <th>Language</th>
+                <th>Release Date</th>
+                <th>Actions</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+            <tr>
+                <td>{{ movie.name }}</td>
+                <td>{{ movie.genre }}</td>
+                <td>{{ movie.rating }}</td>
+                <td>{{ movie.language }}</td>
+                <td>{{ movie.re_date }}</td>
+                <td> <a href="{% url 'update_mov' movie.id %}">
+                    <button >Edit</button>
+                     </a>
+                </td>
+                <td> <a href="{% url 'delete_mov' movie.id %}">
+                       <button >Delete</button>
+                     </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No movies available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
